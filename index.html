@@ -598,13 +598,13 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
         </div>   
   </section>  
       
-<section id="otherCoverageSection" class="section">
+<section id="otherDoctorSection" class="section">
        <label>8. Details of all doctor(s) or specialist(s) who have been consulted for the similar illness</label>
-       <div class="container-grid" id="otherCoverageGrid">
+       <div class="container-grid" id="otherDoctorGrid">
         <!-- Dynamic entries will be appended here -->
         </div>
        <div class="row">
-       <button type="button" id="addOtherCoverageBtn">+ Add more Doctor/Specialist</button>
+       <button type="button" id="addDoctorBtn">+ Add more Doctor/Specialist</button>
        <small class="muted">Up to 4 entries</small>
         </div>
 </section>
@@ -1214,6 +1214,242 @@ function shouldIncludeFieldByUI(fieldId) {
   }
   return true;
 }
+
+/********************************************
+ * DOCTOR / SPECIALIST REPEATER (UP TO 4)
+ * Target UI: #otherDoctorGrid, #addDoctorBtn
+ * PDF Fields:
+ *   - ClClm_Dr_All_Date{i}     (data-field on .date-group)
+ *   - ClClm_Dr_All_Day{i}      (DD)
+ *   - ClClm_Dr_All_Month{i}    (MM)
+ *   - ClClm_Dr_All_Year{i}     (YYYY)
+ *   - ClClm_Dr_All_Name{i}
+ *   - ClClm_Dr_All_Hospital{i}
+ ********************************************/
+(() => {
+  const DOCTOR_MAX = 4;
+  const doctorGrid = document.getElementById("otherDoctorGrid");
+  const addDoctorBtn = document.getElementById("addDoctorBtn");
+
+  if (!doctorGrid || !addDoctorBtn) return;
+
+  const FIELD_SUFFIXES = ["Day", "Month", "Year", "Name", "Hospital"];
+
+  const getFieldId = (suffix, index) => `ClClm_Dr_All_${suffix}${index}`;
+  const getDateFieldName = (index) => `ClClm_Dr_All_Date${index}`;
+
+  const saveValue = (id, value) => localStorage.setItem(id, value);
+  const readValue = (id) => localStorage.getItem(id) || "";
+
+  function updateAddButtonState() {
+    const count = doctorGrid.querySelectorAll(".entry").length;
+    addDoctorBtn.disabled = count >= DOCTOR_MAX;
+  }
+
+  function sanitizeDatePart(input, maxLen) {
+    const digitsOnly = input.value.replace(/\D+/g, "").slice(0, maxLen);
+    if (input.value !== digitsOnly) {
+      input.value = digitsOnly;
+    }
+  }
+
+  function notifyDateCombiner(entry) {
+    const dateGroup = entry.querySelector(".date-group");
+    if (dateGroup) {
+      dateGroup.dispatchEvent(new CustomEvent("doctor-date-update", { bubbles: true }));
+    }
+    entry.querySelectorAll(".date-input").forEach((inp) => {
+      inp.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
+
+  function createDoctorEntry(index) {
+    const entry = document.createElement("div");
+    entry.className = "entry";
+    entry.dataset.index = String(index);
+
+    const dayId = getFieldId("Day", index);
+    const monthId = getFieldId("Month", index);
+    const yearId = getFieldId("Year", index);
+    const nameId = getFieldId("Name", index);
+    const hospitalId = getFieldId("Hospital", index);
+    const dateField = getDateFieldName(index);
+
+    entry.innerHTML = `
+      <div class="row">
+        <b><label style="flex:1">Doctor / Specialist #${index}</label></b>
+        ${index > 1 ? `<button type="button" class="remove-btn">Remove</button>` : ""}
+      </div>
+
+      <div class="row date-group" data-combine="true" data-field="${dateField}">
+        <label class="date-label">Date of Visit
+          <span class="muted">(DD/MM/YYYY)</span>
+        </label>
+        <div class="date-inputs">
+          <input id="${dayId}" class="persist date-input" placeholder="DD" type="text" maxlength="2" inputmode="numeric" pattern="\\d*">
+          <input id="${monthId}" class="persist date-input" placeholder="MM" type="text" maxlength="2" inputmode="numeric" pattern="\\d*">
+          <input id="${yearId}" class="persist date-input" placeholder="YYYY" type="text" maxlength="4" inputmode="numeric" pattern="\\d*">
+        </div>
+      </div>
+
+      <div class="row">
+        <label style="flex:1">Name of Doctor
+          <input id="${nameId}" type="text" class="persist" placeholder="Enter name">
+        </label>
+      </div>
+
+      <div class="row">
+        <label style="flex:1">Name and Address of Hospital/Clinic
+          <input id="${hospitalId}" type="text" class="persist" placeholder="Enter name">
+        </label>
+      </div>
+    `;
+
+    const dayInput = entry.querySelector(`#${dayId}`);
+    const monthInput = entry.querySelector(`#${monthId}`);
+    const yearInput = entry.querySelector(`#${yearId}`);
+    const nameInput = entry.querySelector(`#${nameId}`);
+    const hospitalInput = entry.querySelector(`#${hospitalId}`);
+
+    // Restore persisted values safely via DOM properties
+    dayInput.value = readValue(dayId);
+    monthInput.value = readValue(monthId);
+    yearInput.value = readValue(yearId);
+    nameInput.value = readValue(nameId);
+    hospitalInput.value = readValue(hospitalId);
+
+    // Date numeric enforcement + persistence
+    [
+      [dayInput, 2],
+      [monthInput, 2],
+      [yearInput, 4]
+    ].forEach(([inp, maxLen]) => {
+      inp.addEventListener("input", () => {
+        sanitizeDatePart(inp, maxLen);
+        saveValue(inp.id, inp.value);
+        notifyDateCombiner(entry);
+      });
+    });
+
+    // Uppercase text fields + persistence
+    [nameInput, hospitalInput].forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const upper = inp.value.toUpperCase();
+        if (inp.value !== upper) {
+          const pos = inp.selectionStart;
+          inp.value = upper;
+          inp.setSelectionRange(pos, pos);
+        }
+        saveValue(inp.id, inp.value);
+      });
+    });
+
+    // Remove entry (entries #2-#4) and migrate localStorage
+    const removeBtn = entry.querySelector(".remove-btn");
+    if (removeBtn) {
+      removeBtn.addEventListener("click", () => {
+        FIELD_SUFFIXES.forEach((suffix) => {
+          const input = entry.querySelector(`[id^="ClClm_Dr_All_${suffix}"]`);
+          if (input) localStorage.removeItem(input.id);
+        });
+        entry.remove();
+        renumberDoctorEntries();
+        updateAddButtonState();
+      });
+    }
+
+    doctorGrid.appendChild(entry);
+    updateAddButtonState();
+    notifyDateCombiner(entry);
+  }
+
+  function renumberDoctorEntries() {
+    const entries = doctorGrid.querySelectorAll(".entry");
+
+    // Snapshot existing values in current DOM order before rewriting IDs
+    const snapshots = Array.from(entries).map((entry) => {
+      const data = {};
+      FIELD_SUFFIXES.forEach((suffix) => {
+        const el = entry.querySelector(`[id^="ClClm_Dr_All_${suffix}"]`);
+        data[suffix] = el ? el.value : "";
+      });
+      return data;
+    });
+
+    // Clear old ClClm_Dr_All_* keys so stale shifted slots don't linger
+    for (let i = 1; i <= DOCTOR_MAX; i++) {
+      FIELD_SUFFIXES.forEach((suffix) => {
+        localStorage.removeItem(getFieldId(suffix, i));
+      });
+    }
+
+    // Apply contiguous 1..N IDs, data-field, labels, and localStorage
+    entries.forEach((entry, idx) => {
+      const newIndex = idx + 1;
+      const snap = snapshots[idx];
+
+      entry.dataset.index = String(newIndex);
+
+      const headerLabel = entry.querySelector(".row b label");
+      if (headerLabel) {
+        headerLabel.textContent = `Doctor / Specialist #${newIndex}`;
+      }
+
+      const dateGroup = entry.querySelector(".date-group");
+      if (dateGroup) {
+        dateGroup.dataset.field = getDateFieldName(newIndex);
+      }
+
+      FIELD_SUFFIXES.forEach((suffix) => {
+        const el = entry.querySelector(`[id^="ClClm_Dr_All_${suffix}"]`);
+        if (!el) return;
+        const newId = getFieldId(suffix, newIndex);
+        el.id = newId;
+        el.value = snap[suffix] || "";
+        saveValue(newId, el.value);
+      });
+
+      notifyDateCombiner(entry);
+    });
+  }
+
+  function hasAnySavedData(index) {
+    return FIELD_SUFFIXES.some((suffix) => {
+      const val = readValue(getFieldId(suffix, index));
+      return val.trim() !== "";
+    });
+  }
+
+  function restoreDoctorEntries() {
+    doctorGrid.innerHTML = "";
+    let created = 0;
+
+    for (let i = 1; i <= DOCTOR_MAX; i++) {
+      if (hasAnySavedData(i)) {
+        created += 1;
+        createDoctorEntry(created);
+      }
+    }
+
+    if (created === 0) {
+      createDoctorEntry(1);
+    }
+
+    // Ensure storage keys match contiguous restored slots
+    renumberDoctorEntries();
+    updateAddButtonState();
+  }
+
+  addDoctorBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const count = doctorGrid.querySelectorAll(".entry").length;
+    if (count < DOCTOR_MAX) {
+      createDoctorEntry(count + 1);
+    }
+  });
+
+  restoreDoctorEntries();
+})();    
 
 
 /********************************************
