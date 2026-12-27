@@ -1230,7 +1230,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
 /* ---AGENT IS WITNESS --- */
 const agentIsWitnessCheckbox = document.getElementById('Clm_Agent_Is_Witness');
-const agentNircContainer = document.getElementById('agentNircContainer');
 
 // Mapping: Source (Agent Section) -> Destination (Witness Section)
 const fieldPairs = [
@@ -1240,47 +1239,39 @@ const fieldPairs = [
 ];
 
 function handleAgentWitnessLogic() {
+  if (!agentIsWitnessCheckbox) return;
   const isChecked = agentIsWitnessCheckbox.checked;
 
-  // 1. Handle Visibility of the Agent IC Box
-  agentNircContainer.style.display = isChecked ? 'block' : 'none';
-
-  // 2. Handle Data Sync and Field Locking
+  // Handle Data Sync and Field Locking (includes NIRC)
   fieldPairs.forEach(pair => {
     const srcEl = document.getElementById(pair.src);
     const destEl = document.getElementById(pair.dest);
+    if (!srcEl || !destEl) return;
 
     if (isChecked) {
-      // Copy values
       destEl.value = srcEl.value;
-      // Lock witness fields
       destEl.readOnly = true;
-      destEl.classList.add('readonly-sync'); 
-      // Trigger persistence
+      destEl.classList.add('readonly-sync');
       destEl.dispatchEvent(new Event('input', { bubbles: true }));
     } else {
-      // Unlock fields if user changes mind
       destEl.readOnly = false;
       destEl.classList.remove('readonly-sync');
     }
   });
 }
 
-// Listen for checkbox toggle
-agentIsWitnessCheckbox.addEventListener('change', handleAgentWitnessLogic);
+agentIsWitnessCheckbox?.addEventListener('change', handleAgentWitnessLogic);
 
-// Listen for typing in Agent fields to update Witness fields live
 fieldPairs.forEach(pair => {
-  document.getElementById(pair.src).addEventListener('input', () => {
-    if (agentIsWitnessCheckbox.checked) handleAgentWitnessLogic();
+  const srcEl = document.getElementById(pair.src);
+  srcEl?.addEventListener('input', () => {
+    if (agentIsWitnessCheckbox?.checked) handleAgentWitnessLogic();
   });
 });
 
-// Run on page load to restore state from LocalStorage
 window.addEventListener('load', () => {
   setTimeout(handleAgentWitnessLogic, 300);
 });
-
 // ---------- EXPORT FILTER LOGIC ----------
 function shouldIncludeFieldByUI(fieldId) {
   const el = document.getElementById(fieldId);
