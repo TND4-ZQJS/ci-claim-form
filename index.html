@@ -416,7 +416,7 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
 
   <!-- SECTION 5: Particular of Illness/Accident-->
   <div class="wizard-step"> 
-  <h2>Question 1 - 3 in Section C of this form</h2>    
+  <h2>Question 1 - 4</h2>    
   <section class="section">    
      <div class="row">
       <label style="flex:1">1. Please describe fully the symptoms for which you consulted a doctor<input id="ClmMed_Illness_Nature" class="persist" type="text" placeholder="Enter name">
@@ -424,7 +424,7 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
      </div>
   </section>
    <section class="section">    
-        <div class="row date-group"> 
+        <div class="row date-group" data-combine="true" data-field="ClmMed_Dr_First_Date"> 
           <label class="date-label">2(i). On what date did symptoms first commence?
           <span class="muted">(DD/MM/YYYY)</span>
           </label>
@@ -448,7 +448,7 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
      <span class="muted">(DD/MM/YYYY)</span>
      </label>  
          
-      <div class="date-inputs">
+      <div class="row date-group" data-combine="true" data-field="ClmMed_Dr_First_Date"> 
       <input id="ClmMed_Illness_Onset_Day" class="persist date-input" placeholder="DD" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
       <input id="ClmMed_Illness_Onset_Month" class="persist date-input" placeholder="MM" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
       <input id="ClmMed_Illness_Onset_Year" class="persist date-input" placeholder="YYYY" type="text" maxlength="4" inputmode="numeric" pattern="\d*">
@@ -467,7 +467,7 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
       </label>
      </div> 
        
-     <div class="row date-group"> 
+     <div class="row date-group" data-combine="true" data-field="ClmMed_Dr_First_Date"> 
      <label class="date-label">Exact Date of Diagnosis of Illness
      <span class="muted">(DD/MM/YYYY)</span>
      </label>  
@@ -480,6 +480,7 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
       </div>
      </section>   
 
+<!--
       <section class="section"> 
   <div id="accidentsection">
         <div class="row date-group"> 
@@ -551,9 +552,9 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
   </div>
    </div>
 
-</div>
-  </section>
   </div>
+  </section> -->
+  </div> <!-- End of Step 2 -->
     
   <!-- SECTION 6: Particulars of Dr -->
   <div class="wizard-step">  
