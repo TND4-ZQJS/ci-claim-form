@@ -289,9 +289,10 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
      <!-- Progress Tracker -->
   <div class="step-indicator" id="stepIndicator">
     <div class="step active"><span class="step-num">1</span>Policy</div>
-    <div class="step"><span class="step-num">3</span>Person</div>
-    <div class="step"><span class="step-num">4</span>Incident</div>
-    <div class="step"><span class="step-num">5</span>Doctors</div>
+    <div class="step"><span class="step-num">2</span>Person</div>
+    <div class="step"><span class="step-num">3</span>Q1-Q4</div>
+    <div class="step"><span class="step-num">4</span>Q5-Q8</div>
+    <div class="step"><span class="step-num">5</span>Q9-Q12</div>  
     <div class="step"><span class="step-num">6</span>E-Banking</div>
     <div class="step"><span class="step-num">7</span>Sign</div>
     <div class="step"><span class="step-num">8</span>Generate</div>
@@ -715,6 +716,22 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
   </div>
 </section>
   </div>
+
+  <!-- Step 5: Q9-Q12 -->    
+  <div class="wizard-step"> 
+
+  <section id="otherDoctorSection" class="section">
+       <label>8. Details of all doctor(s) or specialist(s) who have been consulted for the similar illness</label>
+       <div class="container-grid" id="otherDoctorGrid">
+        <!-- Dynamic entries will be appended here -->
+        </div>
+       <div class="row">
+       <button type="button" id="addDoctorBtn">+ Add more Doctor/Specialist</button>
+       <small class="muted">Up to 4 entries</small>
+        </div>
+</section>    
+      
+  </div><!-- (End) Step 5: Q9-Q12 -->   
 
     <!-- SECTION 8: E Banking -->
   <div class="wizard-step">  
