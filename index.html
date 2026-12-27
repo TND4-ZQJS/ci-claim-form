@@ -416,18 +416,6 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
       <label style="flex:1">Current Occupation<input id="ClmMed_Insuredinfo_Occupation" class="persist" type="text" placeholder="Enter occupation">
       </label>
      </div>
-       <div class="row">
-      <label style="flex:1">Exaxt Duties Performed<input id="ClmMed_Insuredinfo_Duties" class="persist" type="text" placeholder="Enter duties performed">
-      </label>
-     </div>
-       <div class="row">
-      <label style="flex:1">Name of Current Employer<input id="ClmMed_Insuredinfo_Employer" class="persist" type="text" placeholder="Enter name">
-      </label>
-     </div>
-       <div class="row">
-      <label style="flex:1">Address of Employer<textarea id="ClmMed_Insuredinfo_EmployerAdd" class="persist" placeholder="Enter address"></textarea>
-      </label>
-     </div>
   </section>
     
 
@@ -2030,10 +2018,7 @@ async function fillPDF(templateFileName, action = 'download') {
   safeSetText(form, "ClmMed_Insuredinfo_Mobile", $("ClmMed_Insuredinfo_Mobile").value);
   safeSetText(form, "ClmMed_Insuredinfo_Email", $("ClmMed_Insuredinfo_Email").value); 
   safeSetText(form, "ClmMed_Insuredinfo_Add", $("ClmMed_Insuredinfo_Add").value);
-  safeSetText(form, "ClmMed_Insuredinfo_Occupation", $("ClmMed_Insuredinfo_Occupation").value);
-  safeSetText(form, "ClmMed_Insuredinfo_Duties", $("ClmMed_Insuredinfo_Duties").value);
-  safeSetText(form, "ClmMed_Insuredinfo_Employer", $("ClmMed_Insuredinfo_Employer").value);  
-  safeSetText(form, "ClmMed_Insuredinfo_EmployerAdd", $("ClmMed_Insuredinfo_EmployerAdd").value);     
+  safeSetText(form, "ClmMed_Insuredinfo_Occupation", $("ClmMed_Insuredinfo_Occupation").value);     
 
    // Policy Owner     
   safeSetText(form, "ClmMed_POinfo_Name", $("ClmMed_POinfo_Name").value);
