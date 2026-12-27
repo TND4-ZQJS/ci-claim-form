@@ -559,9 +559,8 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
   <!-- SECTION 6: Particulars of Dr -->
   <div class="wizard-step">  
   <h2>Question 5 - 8</h2>
-
-      <section class="section">
-    <label style="flex:1">5.  Have you undergone any tests orinvestigations to confirm this diagnosis?</label>       
+    <section class="section">
+    <label style="flex:1">5.  Have you undergone any tests or investigations to confirm this diagnosis?</label>       
     <div class="grid-2">
       <div> 
         <label class="inline"><input id="testDiagnosis_Yes" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">Yes</label>
@@ -583,6 +582,23 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
       </label>
         </div>   
   </section>    
+
+       <section class="section">
+    <label style="flex:1">7.  Have you previously suffered from, or received treatment for, a similar or related illness? </label>       
+    <div class="grid-2">
+      <div> 
+        <label class="inline"><input id="testDiagnosis_Yes" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">Yes</label>
+      </div>
+      <div>
+        <label class="inline"><input id="testDiagnosis_No" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">No</label>
+      </div>
+    </div>
+
+        <div class="row">
+      <label style="flex:1"> If so, please give details.<textarea id="ClmMed_Accident_How" class="persist" placeholder="Details of Diagnosis, eg. CT-Scan, Biopsy"></textarea>
+      </label>
+        </div>   
+  </section>  
 
    
     <section class="section">
