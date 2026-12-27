@@ -564,12 +564,17 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
     <label style="flex:1">5.  Have you undergone any tests orinvestigations to confirm this diagnosis?</label>       
     <div class="grid-2">
       <div> 
-        <label class="inline"><input id="Simple_Payment_Internet" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">Yes</label>
+        <label class="inline"><input id="testDiagnosis_Yes" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">Yes</label>
       </div>
       <div>
-        <label class="inline"><input id="Simple_Payment_FPX" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">No</label>
+        <label class="inline"><input id="testDiagnosis_No" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">No</label>
       </div>
     </div>
+
+        <div class="row">
+      <label style="flex:1"> If so, please give details.<textarea id="ClmMed_Accident_How" class="persist" placeholder="Details of Diagnosis, eg. CT-Scan, Biopsy"></textarea>
+      </label>
+        </div>   
   </section>  
 
    
