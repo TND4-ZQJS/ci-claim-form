@@ -1747,6 +1747,188 @@ function shouldIncludeFieldByUI(fieldId) {
   restoreIllnessEntries();
 })();    
 
+/********************************************
+ * FAMILY ILLNESS REPEATER (UP TO 4)
+ * Target UI: #otherFamilyIllnessGrid, #addOtherFamilyIllnessBtn
+ * PDF Fields:
+ *   - ClClm_FamilyIllness_Relationship{i}
+ *   - ClClm_FamilyIllness_Illness{i}
+ *   - ClClm_FamilyIllness_Date{i}
+ ********************************************/
+(() => {
+  const FAMILY_ILLNESS_MAX = 4;
+  const familyGrid = document.getElementById("otherFamilyIllnessGrid");
+  const addFamilyBtn = document.getElementById("addOtherFamilyIllnessBtn");
+
+  if (!familyGrid || !addFamilyBtn) return;
+
+  const FIELD_SUFFIXES = ["Relationship", "Illness", "Date"];
+
+  const getFieldId = (suffix, index) => `ClClm_FamilyIllness_${suffix}${index}`;
+
+  const saveValue = (id, value) => localStorage.setItem(id, value);
+  const readValue = (id) => localStorage.getItem(id) || "";
+
+  function updateAddButtonState() {
+    const count = familyGrid.querySelectorAll(".entry").length;
+    addFamilyBtn.disabled = count >= FAMILY_ILLNESS_MAX;
+  }
+
+  function createFamilyEntry(index) {
+    const entry = document.createElement("div");
+    entry.className = "entry";
+    entry.dataset.index = String(index);
+
+    const relId = getFieldId("Relationship", index);
+    const illnessId = getFieldId("Illness", index);
+    const dateId = getFieldId("Date", index);
+
+    entry.innerHTML = `
+      <div class="row">
+        <b><label style="flex:1">Family Member #${index}</label></b>
+        ${index > 1 ? `<button type="button" class="remove-btn">Remove</button>` : ""}
+      </div>
+
+      <div class="row">
+        <label style="flex:1">Relationship
+          <input id="${relId}" class="persist" type="text" placeholder="Enter name">
+        </label>
+      </div>
+
+      <div class="row">
+        <label style="flex:1">Nature of Illness
+          <input id="${illnessId}" class="persist" type="text" placeholder="Enter illness name.">
+        </label>
+      </div>
+
+      <div class="row">
+        <label style="flex:1">Date of Diagnosis
+          <input id="${dateId}" class="persist" type="text" placeholder="Enter date. eg. January 2001, Year 2010">
+        </label>
+      </div>
+    `;
+
+    const relInput = entry.querySelector(`#${relId}`);
+    const illnessInput = entry.querySelector(`#${illnessId}`);
+    const dateInput = entry.querySelector(`#${dateId}`);
+
+    // Restore persisted values safely via DOM properties
+    relInput.value = readValue(relId);
+    illnessInput.value = readValue(illnessId);
+    dateInput.value = readValue(dateId);
+
+    // Uppercase text fields + persistence (no date-combiner needed; Date is free-text)
+    [relInput, illnessInput, dateInput].forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const upper = inp.value.toUpperCase();
+        if (inp.value !== upper) {
+          const pos = inp.selectionStart;
+          inp.value = upper;
+          inp.setSelectionRange(pos, pos);
+        }
+        saveValue(inp.id, inp.value);
+      });
+    });
+
+    // Remove entry (entries #2-#4) and migrate localStorage
+    const removeBtn = entry.querySelector(".remove-btn");
+    if (removeBtn) {
+      removeBtn.addEventListener("click", () => {
+        FIELD_SUFFIXES.forEach((suffix) => {
+          const input = entry.querySelector(`[id^="ClClm_FamilyIllness_${suffix}"]`);
+          if (input) localStorage.removeItem(input.id);
+        });
+        entry.remove();
+        renumberFamilyEntries();
+        updateAddButtonState();
+      });
+    }
+
+    familyGrid.appendChild(entry);
+    updateAddButtonState();
+  }
+
+  function renumberFamilyEntries() {
+    const entries = familyGrid.querySelectorAll(".entry");
+
+    // Snapshot existing values in current DOM order before rewriting IDs
+    const snapshots = Array.from(entries).map((entry) => {
+      const data = {};
+      FIELD_SUFFIXES.forEach((suffix) => {
+        const el = entry.querySelector(`[id^="ClClm_FamilyIllness_${suffix}"]`);
+        data[suffix] = el ? el.value : "";
+      });
+      return data;
+    });
+
+    // Clear old ClClm_FamilyIllness_* keys so stale shifted slots don't linger
+    for (let i = 1; i <= FAMILY_ILLNESS_MAX; i++) {
+      FIELD_SUFFIXES.forEach((suffix) => {
+        localStorage.removeItem(getFieldId(suffix, i));
+      });
+    }
+
+    // Apply contiguous 1..N IDs, labels, and localStorage
+    entries.forEach((entry, idx) => {
+      const newIndex = idx + 1;
+      const snap = snapshots[idx];
+
+      entry.dataset.index = String(newIndex);
+
+      const headerLabel = entry.querySelector(".row b label");
+      if (headerLabel) {
+        headerLabel.textContent = `Family Member #${newIndex}`;
+      }
+
+      FIELD_SUFFIXES.forEach((suffix) => {
+        const el = entry.querySelector(`[id^="ClClm_FamilyIllness_${suffix}"]`);
+        if (!el) return;
+        const newId = getFieldId(suffix, newIndex);
+        el.id = newId;
+        el.value = snap[suffix] || "";
+        saveValue(newId, el.value);
+      });
+    });
+  }
+
+  function hasAnySavedData(index) {
+    return FIELD_SUFFIXES.some((suffix) => {
+      const val = readValue(getFieldId(suffix, index));
+      return val.trim() !== "";
+    });
+  }
+
+  function restoreFamilyEntries() {
+    familyGrid.innerHTML = "";
+    let created = 0;
+
+    for (let i = 1; i <= FAMILY_ILLNESS_MAX; i++) {
+      if (hasAnySavedData(i)) {
+        created += 1;
+        createFamilyEntry(created);
+      }
+    }
+
+    if (created === 0) {
+      createFamilyEntry(1);
+    }
+
+    renumberFamilyEntries();
+    updateAddButtonState();
+  }
+
+  addFamilyBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const count = familyGrid.querySelectorAll(".entry").length;
+    if (count < FAMILY_ILLNESS_MAX) {
+      createFamilyEntry(count + 1);
+    }
+  });
+
+  restoreFamilyEntries();
+})();
+
+
 
 /********************************************
  * BASIC INFO POLICY NO (1 input per entry)
