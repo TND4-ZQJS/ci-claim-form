@@ -738,6 +738,31 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
       </label>
         </div>
   </section>
+
+         <section class="section">
+    <label style="flex:1">11.  Have any of your blood relatives suffered from a similar or related illness?</label>       
+    <div class="grid-2">
+      <div> 
+        <label class="inline"><input id="testDiagnosis_Yes" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">Yes</label>
+      </div>
+      <div>
+        <label class="inline"><input id="testDiagnosis_No" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">No</label>
+      </div>
+    </div>
+
+        <div class="row">
+      <label style="flex:1">If yes, please state:</label>
+        </div>   
+
+         <div class="container-grid" id="otherFamilyIllnessGrid">
+    <!-- Dynamic entries will be appended here -->
+  </div>
+  <div class="row">
+  <button type="button" id="addOtherFamilyIllnessBtn">+ Add Family Member</button>
+  <small class="muted">Up to 4 entries</small>
+  </div>
+             
+  </section>  
       
   </div><!-- (End) Step 5: Q9-Q12 -->   
 
