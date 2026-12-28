@@ -12,11 +12,12 @@
    FILLER WORKSPACE COMPONENT STYLES
    ============================================================ */
 .section {
-    background: #fbfbfd;
-    border: 1px solid #eee;
-    padding: 20px;
-    border-radius: 12px;
-    margin: 16px 0;
+  position: relative;
+  background: #fbfbfd;
+  border: 1px solid #eee;
+  padding: 40px 14px 14px; /* ~26px clearance below the badge */
+  border-radius: 10px;
+  margin: 12px 0;
 }
 
 .section h2 {
@@ -103,6 +104,24 @@ button.ghost:hover { background: rgba(0,0,0,0.02); }
 @media (max-width: 600px) {
     .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
 }
+
+.question-badge {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  background-color: rgba(118, 118, 128, 0.12);
+  color: #3a3a3c;
+  border: 0.5px solid rgba(60, 60, 67, 0.12);
+}    
 
 #scrollTopBtn {
     position: fixed;
@@ -582,7 +601,8 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
         </div>   
   </section>    
 
-       <section class="section">
+    <section class="section">
+    <span class="question-badge">Question 7</span>    
     <label style="flex:1">7.  Have you previously suffered from, or received treatment for, a similar or related illness? </label>       
     <div class="grid-2">
       <div> 
