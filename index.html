@@ -736,8 +736,9 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
   <div class="wizard-step"> 
 
   <section id="otherIllnessSection" class="section">
+  <span class="question-badge">Question 9</span>    
     <div class="row"> 
-      <label style="flex:1">9. If you were treated at a hospital or similar institution for any other illness, please provide the following details:</label>
+      <label style="flex:1"><B>If you were treated at a hospital or similar institution for any other illness, please provide the following details:</B></label>
       </div>
        <div class="container-grid" id="otherIllnessGrid">
         <!-- Dynamic entries will be appended here -->
@@ -748,21 +749,23 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
         </div>
 </section>    
 
-      <section class="section">    
-<div class="row">
-      <label style="flex:1">10. Please provide the name and address of your regular/family doctor for past three years.<textarea id="ClmMed_Accident_How" class="persist" placeholder="example: Klinik XYZ (Tmn Orkid, Batu 9, Cheras)"></textarea>
+      <section class="section">  
+      <span class="question-badge">Question 10</span>    
+      <div class="row">
+      <label style="flex:1"><B>Please provide the name and address of your regular/family doctor for past three years.</B><textarea id="CIClm_FamilyDr" class="persist" placeholder="example: Klinik XYZ (Tmn Orkid, Batu 9, Cheras)"></textarea>
       </label>
         </div>
   </section>
 
          <section class="section">
-    <label style="flex:1">11.  Have any of your blood relatives suffered from a similar or related illness?</label>       
+    <span class="question-badge">Question 11</span>         
+    <label style="flex:1"><B>Have any of your blood relatives suffered from a similar or related illness?</B></label>       
     <div class="grid-2">
       <div> 
-        <label class="inline"><input id="testDiagnosis_Yes" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">Yes</label>
+        <label class="inline"><input id="bloodRelatives_Yes" class="persist exclusive-check" data-exclusive-group="bloodRelatives" type="checkbox">Yes</label>
       </div>
       <div>
-        <label class="inline"><input id="testDiagnosis_No" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">No</label>
+        <label class="inline"><input id="bloodRelatives_No" class="persist exclusive-check" data-exclusive-group="bloodRelatives" type="checkbox" value="NO">No</label>
       </div>
     </div>
 
@@ -780,7 +783,8 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
   </section>  
 
 <section id="otherCoverageSection" class="section">
-  <label style="flex:1">12. Please provide full details of any other insurance policies under other insurance companies, if any.</label> 
+  <span class="question-badge">Question 12</span>  
+  <label style="flex:1"><B>Please provide full details of any other insurance policies under other insurance companies, if any.</B></label> 
   <div class="container-grid" id="otherCoverageGrid">
     <!-- Dynamic entries will be appended here -->
   </div>
