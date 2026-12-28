@@ -436,26 +436,28 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
   <div class="wizard-step"> 
   <h2>Question 1 - 4</h2>    
   <section class="section"><!-- Q1 -->    
-     <div class="row">
-      <label style="flex:1">1. Please describe fully the symptoms for which you consulted a doctor<input id="ClmMed_Illness_Nature" class="persist" type="text" placeholder="Enter name">
+    <span class="question-badge">Question 1</span>
+      <div class="row">
+      <label style="flex:1"><B>Please describe fully the symptoms for which you consulted a doctor</B><input id="CIClm_Symptoms" class="persist" type="text" placeholder="Enter name">
       </label>
      </div>
   </section>
    <section class="section"><!-- Q2 (i) -->    
-        <div class="row date-group" data-combine="true" data-field="ClmMed_Dr_First_Date"> 
-          <label class="flex:1">2(i). On what date did symptoms first commence?
+       <span class="question-badge">Question 2</span> 
+       <div class="row date-group" data-combine="true" data-field="CIClm_Symptoms_Date"> 
+          <label class="flex:1"><B>(i) On what date did symptoms first commence?</B>
           <span class="muted">(DD/MM/YYYY)</span>
           </label>
   
        <div class="date-inputs">
-        <input id="ClmMed_Illness_Diagnosis_Day" class="persist date-input" placeholder="DD" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
-        <input id="ClmMed_Illness_Diagnosis_Month" class="persist date-input" placeholder="MM" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
-        <input id="ClmMed_Illness_Diagnosis_Year" class="persist date-input" placeholder="YYYY" type="text" maxlength="4" inputmode="numeric" pattern="\d*">
+        <input id="CIClm_Symptoms_Day" class="persist date-input" placeholder="DD" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
+        <input id="CIClm_Symptoms_Month" class="persist date-input" placeholder="MM" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
+        <input id="CIClm_Symptoms_Year" class="persist date-input" placeholder="YYYY" type="text" maxlength="4" inputmode="numeric" pattern="\d*">
        </div>
      </div>
 
        <div class="row">
-      <label style="flex:1">2(ii). How long did you have the symptoms before you consulted a doctor?<input id="ClmMed_Illness_Sympton" class="persist" type="text" placeholder="Example: 3 days, 2 weeks, 3 months...etc">
+      <label style="flex:1"><B>(ii). How long did you have the symptoms before you consulted a doctor?</B><input id="CIClm_Symptoms_Duration" class="persist" type="text" placeholder="Example: 3 days, 2 weeks, 3 months...etc">
       </label>
      </div>
    </section>  
