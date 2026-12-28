@@ -489,15 +489,15 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
       </label>
      </div> 
        
-     <div class="row date-group" data-combine="true" data-field="CIClm_Test_Date"> 
+     <div class="row date-group" data-combine="true" data-field="illnessDiagnosis_Date"> 
      <label class="date-label"><B>Exact Date of Diagnosis of Illness</B>
      <span class="muted">(DD/MM/YYYY)</span>
      </label>  
          
       <div class="date-inputs">
-      <input id="CIClm_Test__Day" class="persist date-input" placeholder="DD" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
-      <input id="CIClm_Test__Month" class="persist date-input" placeholder="MM" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
-      <input id="CCIClm_Test_Year" class="persist date-input" placeholder="YYYY" type="text" maxlength="4" inputmode="numeric" pattern="\d*">
+      <input id="illnessDiagnosis_Day" class="persist date-input" placeholder="DD" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
+      <input id="illnessDiagnosis_Month" class="persist date-input" placeholder="MM" type="text" maxlength="2" inputmode="numeric" pattern="\d*">
+      <input id="illnessDiagnosis_Year" class="persist date-input" placeholder="YYYY" type="text" maxlength="4" inputmode="numeric" pattern="\d*">
       </div>
       </div>
      </section>   
@@ -582,7 +582,8 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
   <div class="wizard-step">  
   <h2>Question 5 - 8</h2>
     <section class="section">
-    <label style="flex:1">5.  Have you undergone any tests or investigations to confirm this diagnosis?</label>       
+    <span class="question-badge">Question 5</span>    
+    <label style="flex:1"><B>Have you undergone any tests or investigations to confirm this diagnosis?</B></label>       
     <div class="grid-2">
       <div> 
         <label class="inline"><input id="testDiagnosis_Yes" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">Yes</label>
@@ -593,7 +594,7 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
     </div>
 
         <div class="row">
-      <label style="flex:1"> If so, please give details.<textarea id="ClmMed_Accident_How" class="persist" placeholder="Details of Diagnosis, eg. CT-Scan, Biopsy"></textarea>
+      <label style="flex:1"> If so, please give details.<textarea id="CIClm_Test" class="persist" placeholder="Details of Diagnosis, eg. CT-Scan, Biopsy"></textarea>
       </label>
         </div>   
   </section>  
@@ -601,7 +602,7 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
       <section class="section">
         <span class="question-badge">Question 6</span>  
         <div class="row">
-      <label style="flex:1"><B>What treatment are you currently receiving?</B><textarea id="ClmMed_Accident_How" class="persist" placeholder="Details of Treatments"></textarea>
+      <label style="flex:1"><B>What treatment are you currently receiving?</B><textarea id="CIClm_Treatment" class="persist" placeholder="Details of Treatments"></textarea>
       </label>
         </div>   
   </section>    
@@ -611,21 +612,22 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
     <label style="flex:1"><B>Have you previously suffered from, or received treatment for, a similar or related illness?</B></label>       
     <div class="grid-2">
       <div> 
-        <label class="inline"><input id="testDiagnosis_Yes" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">Yes</label>
+        <label class="inline"><input id="historyIllness_Yes" class="persist exclusive-check" data-exclusive-group="historyIllness" type="checkbox">Yes</label>
       </div>
       <div>
-        <label class="inline"><input id="testDiagnosis_No" class="persist exclusive-check" data-exclusive-group="testDiagnosis" type="checkbox">No</label>
+        <label class="inline"><input id="historyIllness_No" class="persist exclusive-check" data-exclusive-group="historyIllness" type="checkbox" value="NO">No</label>
       </div>
     </div>
 
         <div class="row">
-      <label style="flex:1"> If so, please give details.<textarea id="ClmMed_Accident_How" class="persist" placeholder="Details of Diagnosis, eg. CT-Scan, Biopsy"></textarea>
+      <label style="flex:1">If so, please give details.<textarea id="CIClm_History" class="persist" placeholder="Details of Illness history"></textarea>
       </label>
         </div>   
   </section>  
       
 <section id="otherDoctorSection" class="section">
-       <label>8. Details of all doctor(s) or specialist(s) who have been consulted for the similar illness</label>
+       <span class="question-badge">Question 8</span> 
+       <label><B>Details of all doctor(s) or specialist(s) who have been consulted for the similar illness</B></label>
        <div class="container-grid" id="otherDoctorGrid">
         <!-- Dynamic entries will be appended here -->
         </div>
