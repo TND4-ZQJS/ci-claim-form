@@ -340,19 +340,19 @@ label:has(.time-input-group)::first-line { font-weight: 500; }
 
     <div class="row" style="margin-top:10px;">
   <label style="display:flex; align-items:center; gap:4px; cursor:pointer; background: #f0f7ff; padding: 5px; border-radius: 8px;">
-    <input id="Clm_Agent_Is_Witness" type="checkbox" class="persist">
+    <input id="CIClm_Agent_Is_Witness" type="checkbox" class="persist">
     <span style="font-weight:500; color:var(--accent);">Agent is also the Witness</span>
   </label>
 </div> 
    <div class="grid-2">
        <label style="flex:1">Agent Name
-        <input id="ClmMed_Basicinfo_Agent" class="persist" type="text" placeholder="Enter name">
+        <input id="CIClm_Basicinfo_Agentname" class="persist" type="text" placeholder="Enter name">
       </label>
        <label style="flex:1">Agent Contact
-        <input id="ClmMed_Basicinfo_Mobile" class="persist" type="text" placeholder="Enter contact">
+        <input id="CIClm_Basicinfo_Agentcontact" class="persist" type="text" placeholder="Enter contact">
       </label>
      <label id="agentNircContainer">Agent NRIC
-    <input id="ClmMed_Basicinfo_AgentNIRC" class="persist" type="text" placeholder="Enter NIRC no.">
+    <input id="CIClm_Basicinfo_Agentcode" class="persist" type="text" placeholder="Enter NIRC no.">
   </label>
    </div>
 
@@ -1249,13 +1249,13 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ---AGENT IS WITNESS --- */
-const agentIsWitnessCheckbox = document.getElementById('Clm_Agent_Is_Witness');
+const agentIsWitnessCheckbox = document.getElementById('CIClm_Agent_Is_Witness');
 
 // Mapping: Source (Agent Section) -> Destination (Witness Section)
 const fieldPairs = [
-  { src: 'ClmMed_Basicinfo_Agent',     dest: 'ClmMed_Sign_Witness_Name' },
-  { src: 'ClmMed_Basicinfo_Mobile',    dest: 'ClmMed_Sign_Witness_Mobile' },
-  { src: 'ClmMed_Basicinfo_AgentNIRC',  dest: 'ClmMed_Sign_Witness_NIRC' }
+  { src: 'CIClm_Basicinfo_Agentname',     dest: 'ClClm_Witness_Name' },
+  { src: 'CIClm_Basicinfo_Agentcontact',    dest: 'ClClm_Witness_Mobile' },
+  { src: 'CIClm_Basicinfo_Agentcode',  dest: 'ClClm_Witness_NRIC' }
 ];
 
 function handleAgentWitnessLogic() {
