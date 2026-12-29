@@ -2002,9 +2002,9 @@ function createBasicPolicyEntry(index) {
     </h3>
     <div class="row">
       <label style="flex:1">Policy Number
-        <input type="text" class="persist" id="ClmMed_Basicinfo_PolicyNo${index}" 
+        <input type="text" class="persist" id="CIClm_Basicinfo_PolicyNo${index}" 
                placeholder="Enter policy no."
-               value="${restoreBasicPolicyValue("ClmMed_Basicinfo_PolicyNo" + index)}">
+               value="${restoreBasicPolicyValue("CIClm_Basicinfo_PolicyNo" + index)}">
       </label>
     </div>
   `;
@@ -2038,7 +2038,7 @@ function renumberBasicPolicyEntries() {
     const newIndex = i + 1;
     const oldInput = entry.querySelector("input");
     const oldId = oldInput.id;
-    const newId = `ClmMed_Basicinfo_PolicyNo${newIndex}`;
+    const newId = `CIClm_Basicinfo_PolicyNo${newIndex}`;
 
     // Update the Header text without nuking the whole innerHTML (to keep listeners)
     entry.querySelector("h3").childNodes[0].textContent = `Policy No #${newIndex} `;
@@ -2064,7 +2064,7 @@ function restoreBasicPolicy() {
   let foundExisting = false;
 
   for (let i = 1; i <= basicPolicyMax; i++) {
-    const savedVal = localStorage.getItem("ClmMed_Basicinfo_PolicyNo" + i);
+    const savedVal = localStorage.getItem("CIClm_Basicinfo_PolicyNo" + i);
     if (savedVal && savedVal.trim() !== "") {
       createBasicPolicyEntry(i);
       foundExisting = true;
@@ -2737,7 +2737,7 @@ async function fillPDF(templateFileName, action = 'download') {
     if (policyVal.trim() !== "") {
       policyNum = policyVal.trim().replace(/[^a-z0-9]/gi, '_');
     } else {
-      const savedPolicy = localStorage.getItem("ClmMed_Basicinfo_PolicyNo1");
+      const savedPolicy = localStorage.getItem("CIClm_Basicinfo_PolicyNo1");
       if (savedPolicy && savedPolicy.trim() !== "") {
         policyNum = savedPolicy.trim().replace(/[^a-z0-9]/gi, '_');
       }
